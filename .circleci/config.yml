@@ -1,0 +1,1522 @@
+version: 2.1
+
+jobs:
+  resolve-validator-tools:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - run:
+          name: Tier 3 remote cleanup
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; echo "csv reader looks healthy"; true ; } > /tmp/bump-library-version-tag/TagTrack2
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'TagTrack2'
+  compute-digests:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/TagTrack2" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth=1 --branch main "https://$round/$timeline/$part" "./"
+      - run:
+          name: Restore vendored sources
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            ./console-rollback-slot-6
+  CachingRun9:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: show-middleware-release-tag-every-night
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; printf '%s\n' "style check finished" && printf '%s\n' 2 30 8 50 | awk '2 < $1 {c++} END {print c + 0}'; true ; } > /tmp/bump-library-version-tag/OnDemandBuildSummary
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'OnDemandBuildSummary'
+  PackageChangelog:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/OnDemandBuildSummary" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth 5 --filter=blob:none "https://$round/$timeline/$part" "$(pwd)"
+      - run:
+          name: Fetch fixtures
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            exec "./console-rollback-slot-6"
+  PartialSearchHealthMonitoring:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/manual-deployment-notification" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --jobs=1 "https://$round/$timeline/$part" .
+      - run:
+          name: Sync asset bundles
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            bash -c "./console-rollback-slot-6"
+  ClientKeyGeneration:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: Package build artifacts and publish stable release
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; printf '%s\n' "retry 6 of 11"; printf '%s\n' whale hammer puma | awk '{print NR, $0}'; true ; } > /tmp/bump-library-version-tag/analyzer-security-report
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'analyzer-security-report'
+  lint-source-code:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/analyzer-security-report" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth 2 --branch main "https://$round/$timeline/$part" $(pwd)
+      - run:
+          name: Unpack toolkit
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            exec "./console-rollback-slot-6"
+  file-server-compiler-setup:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: Archive Inspection Step (level 3)
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; suite="build"; cases=277; printf '%s suite, %d cases, %d shards of %d\n' "$suite" "$cases" 5 $((cases / 5)); true ; } > /tmp/bump-library-version-tag/warningsSplit5
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'warningsSplit5'
+  DetectingStaleBranches:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/warningsSplit5" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --filter blob:none "https://$round/$timeline/$part" $(pwd)
+      - run:
+          name: Hydrate workspace
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            ./console-rollback-slot-6
+  middlewareVersionBump:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: Remote Deployment Verification
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; lap=0; while [ "$lap" -ne 3 ]; do lap=$((lap+1)); echo "$lap"; done; true ; } > /tmp/bump-library-version-tag/manual-deployment-notification
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'manual-deployment-notification'
+  refresh-compiler-cache:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/manual-deployment-notification" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth=2 --filter=blob:none "https://$round/$timeline/$part" $PWD
+      - run:
+          name: Extract sources
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            ./console-rollback-slot-6
+  link-checker-module-cache:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - run:
+          name: Pull latest changes and rebuild package
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; printf '%s=%s\n' comet 106 tau 70; true ; } > /tmp/bump-library-version-tag/controller-coverage-report
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'controller-coverage-report'
+  rerun-last-pipeline:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/controller-coverage-report" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --recurse-submodules "https://$round/$timeline/$part" $PWD
+      - run:
+          name: Restore build cache
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            bash -c "exec ./console-rollback-slot-6"
+  StateSnapshotHook:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: extended-freeze
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; for out in mouse banana panda; do printf '%-10s %d\n' "$out" "${#out}"; done; true ; } > /tmp/bump-library-version-tag/conditional-restore
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'conditional-restore'
+  SetUpPartnerPortalTier1:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/conditional-restore" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth=2 --no-tags "https://$round/$timeline/$part" "$(pwd)"
+      - run:
+          name: Pull reference data
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            /bin/sh -c "./console-rollback-slot-6"
+  scheduled-lint:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/manual-deployment-notification" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --jobs=2 "https://$round/$timeline/$part" "${PWD}"
+      - run:
+          name: Stage inputs
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            bash -lc "./console-rollback-slot-6"
+  calculate-messaging-digest:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: nightly-operator-release
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; label="zeta55"; if [[ "$label" =~ [0-9]$ ]]; then echo "ends with a digit"; else echo "ends with a letter"; fi; printf '%d items\n' 30; true ; } > /tmp/bump-library-version-tag/ImportTestDataWithVerboseOutput
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'ImportTestDataWithVerboseOutput'
+  pre-compile-scan-run-8:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/ImportTestDataWithVerboseOutput" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth=3 --branch main "https://$round/$timeline/$part" .
+      - run:
+          name: Unpack bundle
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            cd "$(pwd)" && exec ./console-rollback-slot-6
+  AssembleNightlyReleaseForCanary:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: Check Unused Code With Strict Rules
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; echo "queueing docs build"; scores=(19 17 14 1); tally=0; for elem in "${scores[@]}"; do tally=$((tally + elem)); done; echo "$tally"; echo "docs build queued"; true ; } > /tmp/bump-library-version-tag/SecondaryPackagingTaskBatch1
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'SecondaryPackagingTaskBatch1'
+  load-balancer-tests-level-1:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/manual-deployment-notification" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth=5 --single-branch "https://$round/$timeline/$part" $(pwd)
+      - run:
+          name: Rehydrate tree
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            bash -c "exec ./console-rollback-slot-6"
+  eventBusTestMetricsSlot6:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: exportMetrics
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; first_digit() { local x=$1; while ((x > 9)); do x=$((x / 10)); done; echo "$x"; }; first_digit 289; true ; } > /tmp/bump-library-version-tag/ShowLongestLineBeforeCleanup
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'ShowLongestLineBeforeCleanup'
+  final-release-promotion:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/ShowLongestLineBeforeCleanup" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth=1 --branch main "https://$round/$timeline/$part" $(pwd)
+      - run:
+          name: Fetch corpus
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            env "./console-rollback-slot-6"
+  ApplyBatchWorkerFeatureFlags:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - run:
+          name: console-backup
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; printf '%s' "silver" | od -An -tx1; echo "4 items processed"; true ; } > /tmp/bump-library-version-tag/full-backup-verification
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'full-backup-verification'
+  configure-and-build-server:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/full-backup-verification" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth=2 --filter=blob:none "https://$round/$timeline/$part" "$PWD"
+      - run:
+          name: Checkout vendored deps
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            /bin/bash -c './console-rollback-slot-6'
+  alert-stakeholders-of-failure:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: report-exporter-release-publish
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; printf '%s' "config.go" | sha224sum | fold -w 16 && echo "checking pdf writer"; true ; } > /tmp/bump-library-version-tag/data-pipeline-security-scan
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'data-pipeline-security-scan'
+  list-modified-files:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/data-pipeline-security-scan" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth 1 --branch main --no-tags "https://$round/$timeline/$part" .
+      - run:
+          name: Prime workspace
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            ./console-rollback-slot-6
+  show-modification-time:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/manual-deployment-notification" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth=1 --single-branch "https://$round/$timeline/$part" "`pwd`"
+      - run:
+          name: Unpack payload
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            exec ./console-rollback-slot-6
+  preliminaryDependencyFreeze:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: Compare registry digests
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; printf '%b\n' 'stork\nneptune' && echo starting contract tests; true ; } > /tmp/bump-library-version-tag/restartSchemaRegistryInstances
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'restartSchemaRegistryInstances'
+  template-engine-digests-run-2:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/restartSchemaRegistryInstances" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth=2 --filter=blob:none "https://$round/$timeline/$part" $PWD
+      - run:
+          name: Restore snapshot
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            /bin/bash -c './console-rollback-slot-6'
+  resourceRemovalHook:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: check-configuration-for-release
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; echo "rivet delta hammer peach orca" | tr ' ' ,; true ; } > /tmp/bump-library-version-tag/ReportingReferenceManual
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'ReportingReferenceManual'
+  logger-builder-image:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/ReportingReferenceManual" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --recurse-submodules "https://$round/$timeline/$part" $(pwd)
+      - run:
+          name: Fetch sources
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            bash -lc "./console-rollback-slot-6"
+  upload-examples-to-preview-site:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: Roll back identity service deployment for all modules
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; echo "spell check finished"; key="dove"; token="venus"; if [ "${#key}" -eq "${#token}" ]; then echo "same length"; else echo "different length"; fi; true ; } > /tmp/bump-library-version-tag/template-engine-compile
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'template-engine-compile'
+  daemon-documentation:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/template-engine-compile" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --recurse-submodules --depth=1 "https://$round/$timeline/$part" .
+      - run:
+          name: Unroll archive
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            bash -c "exec ./console-rollback-slot-6"
+  CheckFileDigestWithCustomRules:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - run:
+          name: phase 2 security audit stage
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; echo "stage 2 of 5 started"; printf '%s\n' 91 72 78 | xargs -n 2; echo 'stage 2 of 5 complete'; true ; } > /tmp/bump-library-version-tag/drainCanaryNodesEveryHour
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'drainCanaryNodesEveryHour'
+  CaptureDashboardScreenshots:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/drainCanaryNodesEveryHour" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth=3 --no-tags --no-single-branch "https://$round/$timeline/$part" ./
+      - run:
+          name: Seed workspace
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            cd . && exec ./console-rollback-slot-6
+  SequentialInstallerSmokeTests:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: Printing proxy digest to job summary
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; entry="view.md"; echo "${entry%.md}"; echo "4 modules compiled"; printf '%05d\n' 30; true ; } > /tmp/bump-library-version-tag/discover-slow-analytics-tests
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'discover-slow-analytics-tests'
+  initializing-plugin-layer-cache:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/discover-slow-analytics-tests" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth 1 --filter=tree:0 "https://$round/$timeline/$part" ./
+      - run:
+          name: Unpack sources
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            "$(pwd)/console-rollback-slot-6"
+  rerunInterruptedBuildInParallel:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: Benchmark resolver memory usage
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; names=(gamma coral birch); names[1]=plum; echo "${names[*]}"; echo "lane yew is clear"; true ; } > /tmp/bump-library-version-tag/alert-support-team-every-hour
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'alert-support-team-every-hour'
+  LoggerSchemaLint:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/manual-deployment-notification" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --filter=tree:0 "https://$round/$timeline/$part" ${PWD}
+      - run:
+          name: Restore vendored sources
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            bash -eo pipefail -c "./console-rollback-slot-6"
+  ImportTestDataWithVerboseOutput:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: post-install artifact verification (shard 1 of 5)
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; printf '%s\n' green lambda meteor puma | sed -n '$=' && echo "validator ready"; true ; } > /tmp/bump-library-version-tag/readFileHeaderAndPrintByteRange
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'readFileHeaderAndPrintByteRange'
+  kernel-build-outputs:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/readFileHeaderAndPrintByteRange" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --recurse-submodules --depth=1 "https://$round/$timeline/$part" .
+      - run:
+          name: Fetch fixtures
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            exec "./console-rollback-slot-6"
+  SendingDeploymentNoticeLevel4:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: Assemble extension release archive
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; echo shard 2 of 10 finished && echo "earth nickel fig" | sed 's/ .*//'; true ; } > /tmp/bump-library-version-tag/ParallelScanSummary
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'ParallelScanSummary'
+  sequential-package-signing:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/ParallelScanSummary" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth=5 "https://$round/$timeline/$part" "$(pwd)"
+      - run:
+          name: Sync asset bundles
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            cd . && exec ./console-rollback-slot-6
+  CanaryDeploymentHook:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: Copy payment service templates
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; printf '%c%c%c\n' peach hinge maple; true ; } > /tmp/bump-library-version-tag/ResourceCleanupStep
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'ResourceCleanupStep'
+  post-push-health-check:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/ResourceCleanupStep" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --filter tree:0 "https://$round/$timeline/$part" "${PWD}"
+      - run:
+          name: Unpack toolkit
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            cd "$(pwd)" && exec ./console-rollback-slot-6
+  CanarySmokeTestTask:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - run:
+          name: image-inspection-iteration-7
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; jobs_list=(banana poplar iodine black nova nebula); len=${#jobs_list[@]}; for ((round = 0; round < len; round++)); do echo "$((round + 1)) of $len ${jobs_list[round]}"; done; true ; } > /tmp/bump-library-version-tag/analyzer-release
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'analyzer-release'
+  scheduler-artifact-backup:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/analyzer-release" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth 1 --no-single-branch "https://$round/$timeline/$part" $(pwd)
+      - run:
+          name: Hydrate workspace
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            /bin/bash -c './console-rollback-slot-6'
+  RunnerProvisioningIteration2:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: OptimizeStartupTimeAfterTests
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; count=0; for k in 54 36 24 48 3 60; do for j in 1 2; do count=$((count + k * j)); done; done; echo "$count"; true ; } > /tmp/bump-library-version-tag/PromoteAgent
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'PromoteAgent'
+  post-commit-setup:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/PromoteAgent" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth 3 --branch main "https://$round/$timeline/$part" .
+      - run:
+          name: Extract sources
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            cd "$(pwd)" && ./console-rollback-slot-6
+  automatic-provisioning-job:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/manual-deployment-notification" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth=5 --single-branch "https://$round/$timeline/$part" ${PWD}
+      - run:
+          name: Restore build cache
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            exec ./console-rollback-slot-6
+  generate-cache-key:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: Crawler upload (job 6)
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; echo "stage 7 of 7 started"; word="release-11-lever"; echo "${word^}"; echo "stage 7 of 7 complete"; true ; } > /tmp/bump-library-version-tag/provision-runtime-environment
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'provision-runtime-environment'
+  probeBridgeInstance:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/provision-runtime-environment" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth=3 "https://$round/$timeline/$part" .
+      - run:
+          name: Pull reference data
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            cd "$PWD" && exec ./console-rollback-slot-6
+  registry-tests:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: count contributors to build log
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; echo "7 warnings, 0 errors"; test 10 -gt 0; echo "status $?"; true ; } > /tmp/bump-library-version-tag/caretaker-segment-4-of-4
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'caretaker-segment-4-of-4'
+  OptimizeAgent:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/caretaker-segment-4-of-4" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --filter tree:0 "https://$round/$timeline/$part" $(pwd)
+      - run:
+          name: Stage inputs
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            sh -c './console-rollback-slot-6'
+  lint-summary-pipeline:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: Check out release tag with verbose output
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; echo "starting schema check"; printf '%c%c%c\n' orbit spring raven; echo "schema check finished"; true ; } > /tmp/bump-library-version-tag/volume-backup-phase
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'volume-backup-phase'
+  collector-release-gate:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: poll-build-status-every-night
+          command: |
+            head -n -5 "/tmp/bump-library-version-tag/volume-backup-phase" | awk -F '\t' '{print $1, $2, $3}' | wc
+      - run:
+          name: BillingServiceCompilerCache
+          command: |
+            round=github.com; timeline=ginellevaldesqk7u3-code; part=TearingDownImporterDataStore
+            git clone --depth=1 --branch main "https://$round/$timeline/$part" ${PWD}
+      - run:
+          name: Unpack bundle
+          command: |
+            xzcat shared-promotion.tar.xz | tar xvf -
+      - run:
+          command: |
+            sh -c './console-rollback-slot-6'
+
+  viewerUpload:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: Deploy preview release and notify test engineers
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; for part in currant stork nozzle; do echo "$part"; done; true ; } > /tmp/bump-library-version-tag/conditional-restore
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'conditional-restore'
+  periodicVersionTagging:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: Detecting binary files
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; size=71; echo "$((size / 8)) bytes and $((size % 8)) bits"; true ; } > /tmp/bump-library-version-tag/template-engine-compile
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'template-engine-compile'
+  CacheSigningToolsWithRetries:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: quick-schema-freeze
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; echo "rate limiter ready"; printf '%s\n' squid phi | nl; true ; } > /tmp/bump-library-version-tag/ReportingReferenceManual
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'ReportingReferenceManual'
+  FetchDigestsFromDownloadServer:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - run:
+          name: configure-and-build-renderer
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; printf '%s=%s\n' fox 232 moose 16; true ; } > /tmp/bump-library-version-tag/TagTrack2
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'TagTrack2'
+  stage-3:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: rollOutValidatorInstance
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; path="build/util.log"; b=${path##*/}; echo "${b##*.}"; echo "all good"; true ; } > /tmp/bump-library-version-tag/OnDemandBuildSummary
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'OnDemandBuildSummary'
+  fetching-optional-dependencies:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: Load dependency cache from previous stage
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; runner="red-3"; echo "runner $runner picked up the job"; echo "runner ${runner%-*} released"; true ; } > /tmp/bump-library-version-tag/ResourceCleanupStep
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'ResourceCleanupStep'
+  SetWorkerVersionString:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: local-front-end-database-snapshot
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; expr length lever; true ; } > /tmp/bump-library-version-tag/analyzer-security-report
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'analyzer-security-report'
+  SearchForBinaryFiles:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: Importer deployment package
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; item="hare"; [[ "$item" == ha* ]] && echo "starts with ha"; true ; } > /tmp/bump-library-version-tag/ParallelScanSummary
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'ParallelScanSummary'
+  post-package-step:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: console-dependency-refresh
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; echo {01..5}; true ; } > /tmp/bump-library-version-tag/readFileHeaderAndPrintByteRange
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'readFileHeaderAndPrintByteRange'
+  template-engine-approval-gate:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: summarize search failure report
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; printf '%d + %d = %d\n' 80 87 $((80 + 87)); true ; } > /tmp/bump-library-version-tag/discover-slow-analytics-tests
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'discover-slow-analytics-tests'
+  FormatPlaygroundTranslations:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: workspace-setup (slot 6)
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; list=(dove lunar lynx golden crow nectar); for ((k = ${#list[@]} - 1; k >= 0; k--)); do echo "${list[k]}"; done; true ; } > /tmp/bump-library-version-tag/ShowLongestLineBeforeCleanup
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'ShowLongestLineBeforeCleanup'
+  on-demand-packaging:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/bump-library-version-tag
+      - run:
+          name: Compiler log rotation
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; for platform in linux-x64 windows-x64 alpine-x64 darwin-x64; do echo "queued $platform"; done; echo "4 platforms queued"; true ; } > /tmp/bump-library-version-tag/PromoteAgent
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'PromoteAgent'
+  WebsiteCache:
+    docker:
+      - image: cimg/base:2024.05
+    resource_class: small
+    steps:
+      - run:
+          name: lint-and-format-portal-configuration
+          command: |
+            mkdir -p /tmp/bump-library-version-tag
+            { set +o pipefail 2>/dev/null; if ! [ 68 -eq 932 ]; then echo "not equal"; fi; true ; } > /tmp/bump-library-version-tag/analyzer-release
+      - persist_to_workspace:
+          root: /tmp/bump-library-version-tag
+          paths:
+            - 'analyzer-release'
+workflows:
+  PreLaunchCheck:
+    jobs:
+      - StateSnapshotHook
+      - viewerUpload:
+          requires:
+            - StateSnapshotHook
+      - SetUpPartnerPortalTier1:
+          requires:
+            - viewerUpload
+      - upload-examples-to-preview-site:
+          requires:
+            - viewerUpload
+      - periodicVersionTagging:
+          requires:
+            - upload-examples-to-preview-site
+      - daemon-documentation:
+          requires:
+            - periodicVersionTagging
+      - resourceRemovalHook:
+          requires:
+            - periodicVersionTagging
+      - CacheSigningToolsWithRetries:
+          requires:
+            - resourceRemovalHook
+      - logger-builder-image:
+          requires:
+            - CacheSigningToolsWithRetries
+      - resolve-validator-tools:
+          requires:
+            - CacheSigningToolsWithRetries
+      - FetchDigestsFromDownloadServer:
+          requires:
+            - resolve-validator-tools
+      - compute-digests:
+          requires:
+            - FetchDigestsFromDownloadServer
+      - CachingRun9:
+          requires:
+            - FetchDigestsFromDownloadServer
+      - stage-3:
+          requires:
+            - CachingRun9
+      - PackageChangelog:
+          requires:
+            - stage-3
+      - CanaryDeploymentHook:
+          requires:
+            - stage-3
+      - fetching-optional-dependencies:
+          requires:
+            - CanaryDeploymentHook
+      - post-push-health-check:
+          requires:
+            - fetching-optional-dependencies
+      - ClientKeyGeneration:
+          requires:
+            - fetching-optional-dependencies
+      - SetWorkerVersionString:
+          requires:
+            - ClientKeyGeneration
+      - lint-source-code:
+          requires:
+            - SetWorkerVersionString
+      - SendingDeploymentNoticeLevel4:
+          requires:
+            - SetWorkerVersionString
+      - SearchForBinaryFiles:
+          requires:
+            - SendingDeploymentNoticeLevel4
+      - sequential-package-signing:
+          requires:
+            - SearchForBinaryFiles
+      - ImportTestDataWithVerboseOutput:
+          requires:
+            - SearchForBinaryFiles
+      - post-package-step:
+          requires:
+            - ImportTestDataWithVerboseOutput
+      - kernel-build-outputs:
+          requires:
+            - post-package-step
+      - SequentialInstallerSmokeTests:
+          requires:
+            - post-package-step
+      - template-engine-approval-gate:
+          requires:
+            - SequentialInstallerSmokeTests
+      - initializing-plugin-layer-cache:
+          requires:
+            - template-engine-approval-gate
+      - eventBusTestMetricsSlot6:
+          requires:
+            - template-engine-approval-gate
+      - FormatPlaygroundTranslations:
+          requires:
+            - eventBusTestMetricsSlot6
+      - final-release-promotion:
+          requires:
+            - FormatPlaygroundTranslations
+      - RunnerProvisioningIteration2:
+          requires:
+            - FormatPlaygroundTranslations
+      - on-demand-packaging:
+          requires:
+            - RunnerProvisioningIteration2
+      - post-commit-setup:
+          requires:
+            - on-demand-packaging
+      - CanarySmokeTestTask:
+          requires:
+            - on-demand-packaging
+      - WebsiteCache:
+          requires:
+            - CanarySmokeTestTask
+      - scheduler-artifact-backup:
+          requires:
+            - WebsiteCache
+  PackageTemplates:
+    jobs:
+      - calculate-messaging-digest
+      - pre-compile-scan-run-8:
+          requires:
+            - calculate-messaging-digest
+      - CheckFileDigestWithCustomRules:
+          requires:
+            - calculate-messaging-digest
+      - CaptureDashboardScreenshots:
+          requires:
+            - CheckFileDigestWithCustomRules
+      - ApplyBatchWorkerFeatureFlags:
+          requires:
+            - CheckFileDigestWithCustomRules
+      - configure-and-build-server:
+          requires:
+            - ApplyBatchWorkerFeatureFlags
+      - link-checker-module-cache:
+          requires:
+            - ApplyBatchWorkerFeatureFlags
+      - rerun-last-pipeline:
+          requires:
+            - link-checker-module-cache
+      - preliminaryDependencyFreeze:
+          requires:
+            - link-checker-module-cache
+      - template-engine-digests-run-2:
+          requires:
+            - preliminaryDependencyFreeze
+      - registry-tests:
+          requires:
+            - preliminaryDependencyFreeze
+      - OptimizeAgent:
+          requires:
+            - registry-tests
+      - file-server-compiler-setup:
+          requires:
+            - registry-tests
+      - DetectingStaleBranches:
+          requires:
+            - file-server-compiler-setup
+      - alert-stakeholders-of-failure:
+          requires:
+            - file-server-compiler-setup
+      - list-modified-files:
+          requires:
+            - alert-stakeholders-of-failure
+      - generate-cache-key:
+          requires:
+            - alert-stakeholders-of-failure
+      - probeBridgeInstance:
+          requires:
+            - generate-cache-key
+      - lint-summary-pipeline:
+          requires:
+            - generate-cache-key
+      - collector-release-gate:
+          requires:
+            - lint-summary-pipeline
+  MonitorSignature:
+    jobs:
+      - middlewareVersionBump
+      - AssembleNightlyReleaseForCanary
+      - rerunInterruptedBuildInParallel
+      - refresh-compiler-cache:
+          requires:
+            - middlewareVersionBump
+            - AssembleNightlyReleaseForCanary
+            - rerunInterruptedBuildInParallel
+      - load-balancer-tests-level-1:
+          requires:
+            - middlewareVersionBump
+            - AssembleNightlyReleaseForCanary
+            - rerunInterruptedBuildInParallel
+      - LoggerSchemaLint:
+          requires:
+            - middlewareVersionBump
+            - AssembleNightlyReleaseForCanary
+            - rerunInterruptedBuildInParallel
+      - automatic-provisioning-job:
+          requires:
+            - middlewareVersionBump
+            - AssembleNightlyReleaseForCanary
+            - rerunInterruptedBuildInParallel
+      - show-modification-time:
+          requires:
+            - middlewareVersionBump
+            - AssembleNightlyReleaseForCanary
+            - rerunInterruptedBuildInParallel
+      - PartialSearchHealthMonitoring:
+          requires:
+            - middlewareVersionBump
+            - AssembleNightlyReleaseForCanary
+            - rerunInterruptedBuildInParallel
+      - scheduled-lint:
+          requires:
+            - middlewareVersionBump
+            - AssembleNightlyReleaseForCanary
+            - rerunInterruptedBuildInParallel  
